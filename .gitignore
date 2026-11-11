@@ -1,0 +1,125 @@
+# ==============================================================================
+# MACHINE LEARNING / DATA SCIENCE SPECIFIC
+# ==============================================================================
+
+# Data storage directories (Never commit raw, processed, or interim data)
+data/
+data_raw/
+data_processed/
+inputs/
+outputs/
+
+# Large data file formats
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.jsonl
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.sql
+*.sqlite
+
+# Model checkpoints, saved weights, and tracking outputs
+models/
+checkpoints/
+artifacts/
+*.pt
+*.pth
+*.onnx
+*.pb
+*.tflite
+*.ckpt
+*.mlmodel
+*.weights
+
+# Jupyter Notebook artifacts
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+*~
+*.html
+*.pdf
+
+# ML tracking and logging tools (MLflow, TensorBoard, Wandb)
+mlruns/
+lightning_logs/
+wandb/
+.comet-ml/
+tensorboard_logs/
+
+
+# ==============================================================================
+# STANDARD PYTHON AUTOMATION & COMPILED FILES
+# ==============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+
+# ==============================================================================
+# ENVIRONMENTS & DEPENDENCIES
+# ==============================================================================
+
+# Virtual Environments (Local environment setups)
+.venv/
+venv/
+env/
+ENV/
+.env/
+conda-env/
+
+
+# ==============================================================================
+# SECURITY & CREDENTIALS
+# ==============================================================================
+
+# Configuration files containing API keys, tokens, or local DB credentials
+.env
+.env.local
+.env.*
+config.local.yaml
+secrets.json
+
+
+# ==============================================================================
+# SYSTEM & IDE SPECIFIC
+# ==============================================================================
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDEs (VS Code, PyCharm, etc.)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
