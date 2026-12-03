@@ -25,7 +25,10 @@ outputs/
 *.sqlite
 
 # Model checkpoints, saved weights, and tracking outputs
-models/
+models/*
+# Exception: the final model and its details are part of the submission
+!models/final_model.joblib
+!models/final_model_info.json
 checkpoints/
 artifacts/
 *.pt
@@ -123,3 +126,5 @@ Thumbs.db
 *.njsproj
 *.sln
 *.swp
+
+C*.md

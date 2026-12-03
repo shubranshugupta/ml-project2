@@ -161,46 +161,49 @@ In accordance with course guidelines, we evaluated a diverse spectrum of linear,
 
 ## 💻 Streamlit Web Application
 
-An end-to-end, interactive web dashboard was built using **Streamlit** to demonstrate the predictive pipeline in real time.
+The app is in `app.py`. It loads the saved final model (`models/final_model.joblib`) and does not train anything. The final model is the simple average of a Lasso model and an XGBoost model. Full details are in [`docs/app.md`](docs/app.md).
 
-### Application Capabilities
-- **🎛️ Interactive Parameter Inputs:** User-friendly controls (sliders, select boxes, radio buttons) to configure age, gender, BMI, children count, smoking status, and geographical region.
-- **⚡ Real-Time Predictions:** Instant calculation of predicted annual medical insurance charges using the pre-trained Gradient Boosting pipeline.
-- **🔄 Multi-Model Comparison View:** Side-by-side comparative estimation between Linear Regression, Polynomial Ridge, Random Forest, and Gradient Boosting.
-- **📈 Visual Explanations & Feature Attribution:**
-  - Feature Importance bar charts and partial dependence / SHAP value visualizer.
-  - Residual diagnostics and cross-model performance charts.
-- **💡 "What-If" Sensitivity Simulator:** Demonstrates the actionable impact of health interventions (e.g., projected cost reduction if smoking ceases or if BMI moves from obese to normal range).
-- **🛡️ Prominent Academic Disclaimer:** Displayed across all prediction pages to ensure regulatory clarity.
+### What the app shows
+- **Inputs (sidebar):** age, sex, BMI, number of children, smoker and region, limited to the ranges in the training data. A small helper works out BMI from height and weight.
+- **Estimate tab:** the estimated yearly charge, the Lasso and XGBoost parts that were averaged, and how accurate the model is.
+- **What-if charts:** the same person as a smoker and a non-smoker, and how the estimate changes with BMI or age.
+- **Model comparison tab:** a table and charts of the cross-validation scores of every model we tried.
+- **Inside the model tab:** Lasso coefficients and XGBoost feature importance.
+- **Residuals tab:** predicted against actual and a residual plot on the test set.
+- **About and limitations tab:** the problem, the data, intended use, limitations and ethical points.
+- **Disclaimer:** shown at the top of every page. Estimates are educational predictions, not actual insurance quotations.
 
 ---
 
 ## 📂 Repository Structure
 
 ```
-├── .github/                      # CI/CD and repository workflows (if applicable)
-├── data/
-│   ├── raw/                      # Original raw dataset (insurance.csv)
-│   └── processed/                # Processed/split datasets for reproducibility
+├── data/                         # Not in the repository (git-ignored). See step 4 below
+│   ├── insurance.csv             # The Kaggle dataset, downloaded by you
+│   ├── train.csv                 # Created by notebook 02
+│   └── test.csv                  # Created by notebook 02
+├── docs/                         # One explanation file per notebook or module
 ├── models/
-│   ├── best_gradient_boosting.pkl# Serialized final production model pipeline
-│   ├── random_forest.pkl         # Serialized Random Forest model
-│   └── preprocessor.pkl          # Saved preprocessing & feature engineering pipeline
+│   ├── final_model.joblib        # The saved final model with its preprocessing
+│   └── final_model_info.json     # Its settings, scores and library versions
 ├── notebooks/
-│   ├── 01_eda_and_data_understanding.ipynb
-│   ├── 02_preprocessing_and_feature_engineering.ipynb
-│   ├── 03_model_experimentation_and_tuning.ipynb
-│   └── 04_unsupervised_exploration_pca_clustering.ipynb
+│   ├── 01_dataset_selection.ipynb
+│   ├── 02_eda.ipynb              # EDA, then the train/test split
+│   ├── 03_preprocessing.ipynb
+│   ├── 04 to 13                  # One notebook per model
+│   ├── 14_pca_and_clustering.ipynb
+│   ├── 15_model_comparison.ipynb
+│   ├── 16_ensemble.ipynb
+│   ├── 17_ensemble_lasso_xgboost.ipynb
+│   └── 18_final_test_evaluation.ipynb
+├── results/                      # One small file of scores per model
 ├── src/
-│   ├── __init__.py
-│   ├── data_loader.py            # Dataset loading and integrity verification
-│   ├── preprocessing.py          # Custom scikit-learn transformers and pipelines
-│   └── evaluate.py               # Evaluation metric calculations and residual plots
-├── app.py                        # Streamlit web application entrypoint
-├── requirements.txt              # Pinned Python package dependencies
-├── ML_Project-2_Statement.pdf    # Official assignment statement & rubric
-├── final_report.pdf              # Final comprehensive project report
-└── README.md                     # Complete project documentation (this file)
+│   ├── preprocessing.py          # Preprocessing and feature engineering pipeline
+│   └── evaluation.py             # Shared cross-validation and scoring code
+├── app.py                        # Streamlit app
+├── requirements.txt              # Python packages
+├── ML_Project-2_Statement.pdf    # Official project statement
+└── README.md
 ```
 
 ---
@@ -237,26 +240,32 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Download / Verify the Dataset
-Place `insurance.csv` in the `data/raw/` directory:
-- Kaggle URL: [https://www.kaggle.com/datasets/mirichoi0218/insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance)
-- Verify that `data/raw/insurance.csv` contains 1,338 rows and columns: `age,sex,bmi,children,smoker,region,charges`.
-
-### 5. Run Jupyter Notebooks
-To inspect the complete exploratory analysis and model training steps:
-```bash
-jupyter lab
-# or
-jupyter notebook
-```
-Navigate to `notebooks/` and execute in sequential order (`01` through `04`).
-
-### 6. Run the Streamlit Application
-Launch the interactive web demonstration locally:
+### 4. Run the Streamlit Application
+The saved model is in the repository, so the app runs straight away. From the project root:
 ```bash
 streamlit run app.py
 ```
-Once started, the application will open automatically in your browser at `http://localhost:8501`.
+The app opens in your browser at `http://localhost:8501`.
+
+- Run it from the project root. The saved model needs the `src` folder to load.
+- If the `streamlit` command is not found, use `python -m streamlit run app.py`.
+- The **Residuals** tab needs `data/test.csv`. Without it the tab shows a short message and the rest of the app still works. Steps 5 and 6 create that file.
+
+### 5. Download the Dataset (needed for the notebooks and the Residuals tab)
+The dataset is not stored in the repository. Download `insurance.csv` and put it in the `data/` folder:
+- Kaggle URL: [https://www.kaggle.com/datasets/mirichoi0218/insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance)
+- Check that `data/insurance.csv` has 1,338 rows and the columns `age,sex,bmi,children,smoker,region,charges`.
+
+Notebook `01_dataset_selection.ipynb` also reads two MEPS files, which are only needed to re-run that one notebook. See [`docs/dataset_selection.md`](docs/dataset_selection.md).
+
+### 6. Run the Notebooks
+Open the `notebooks/` folder in VS Code or Jupyter and run them in order.
+- `02_eda.ipynb` must run first. It creates `data/train.csv` and `data/test.csv`.
+- `04` to `14`, `16` and `17` each test one model and save its scores to `results/`.
+- `15_model_comparison.ipynb` builds the comparison table from `results/`.
+- `18_final_test_evaluation.ipynb` scores the final model on the test set and saves it to `models/`.
+
+Each notebook has a matching explanation in `docs/`.
 
 ---
 
