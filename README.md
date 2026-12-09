@@ -13,149 +13,173 @@
 
 ## 👥 Team Information
 
-| Member Name | Primary Responsibilities |
-|-------------|--------------------------|
-| *Hitesh Dahiya* | Problem Formulation, Data Ingestion & Preprocessing Pipeline |
-| *Shubhranshu Gupta* | Exploratory Data Analysis, Visualization & Feature Engineering |
-| *Anjali Kiran* | Model Experimentation (Linear, Regularized, Tree Ensembles, PCA/Clustering) |
-| *Priti Aher* | Model Evaluation, Streamlit Web App Development & Final Report |
+| Member Name | Roll No. | Contributions |
+|-------------|----------|---------------|
+| *Hitesh Dahiya* | MT2026037 | Exploratory Data Analysis and train/test split (`02`), Bayesian Ridge Regression (`08`), Decision Tree (`09`), Bagging (`10`), Random Forest (`11`) |
+| *Priti Aher* | MT2026075 | Preprocessing and Feature Engineering (`03`, `src/preprocessing.py`), Linear Regression (`04`), PCA and Clustering (`14`) |
+| *Shubhranshu Gupta* | MT2026096 | Gradient Boosting (`12`), XGBoost (`13`), Model Comparison (`15`), Ensembles (`16`, `17`), Final Test Evaluation and Saved Model (`18`), Shared Evaluation Code (`src/evaluation.py`), Streamlit App (`app.py`), Final Report |
+| *Anjali Kiran* | MT2026124 | Dataset Selection (`01`), Polynomial Regression (`05`), Ridge Regression (`06`), Lasso Regression (`07`) |
+
+Numbers in brackets refer to the notebooks in `notebooks/` (for example, `02` is `02_eda.ipynb`).
 
 ---
 
-## 📌 Executive Summary & Problem Formulation
+## 📌 Problem Statement (Problem 4.8)
 
-Healthcare expenditure planning and risk underwriting represent critical challenges in actuarial and public health domains. Medical insurance charges vary widely among individuals due to complex interplays between demographic factors, geographical attributes, and physiological/lifestyle risks.
+Build a regression model that estimates **medical insurance charges** (`charges`, in US dollars) for one person from six attributes: age, sex, body mass index (BMI), number of children covered, smoking status and region. The project must:
 
-### Problem Statement (Statement 4.8)
-The objective of this project is to develop and evaluate a comprehensive suite of **supervised continuous regression models** to accurately predict personal medical insurance charges (`charges`). 
+1. Investigate **non-linear effects and interactions** between variables.
+2. Compare **linear, regularised and non-linear** regression approaches under one consistent validation strategy.
+3. Deliver a working **Streamlit** application that states its estimates are educational predictions, not insurance quotations.
 
-Key research and modelling objectives include:
-1. **Investigating Non-linear Effects & Feature Interactions:** Specifically analyzing non-linear compounding effects between lifestyle attributes (e.g., `smoker` status interacting with `bmi` and `age`).
-2. **Comprehensive Algorithm Benchmarking:** Comparing linear, regularized ($L_1$, $L_2$, Bayesian), tree-based, and ensemble regression techniques under rigorous validation frameworks.
-3. **Unsupervised Exploratory Structure Analysis:** Exploring dimensionality reduction (PCA/SVD) and clustering (K-Means/GMM) to uncover natural customer risk strata.
-4. **Interactive Application Deployment:** Building an intuitive, interactive **Streamlit** dashboard enabling real-time cost estimation, what-if scenario simulations, and visual model interpretability.
+The full project report is in [`report/project_report.pdf`](report/project_report.pdf).
+
+---
+
+## 🏆 Key Results
+
+**Final model:** the simple average of **Lasso** (alpha = 10) and **XGBoost** (500 trees, depth 4, learning rate 0.01, trained on log(charges)). It was chosen from the cross-validation results, before the test set was opened.
+
+| Evaluation | R² | RMSE | MAE | Estimates within \$2,000 |
+|---|---|---|---|---|
+| 5-fold cross-validation (1,069 training rows) | 0.849 | \$4,613 | \$2,312 | 87.1% |
+| Test set (268 unseen people, used once) | 0.927 | \$3,252 | \$1,694 | 91.4% |
+
+The test scores are better than cross-validation partly by chance: the test sample holds fewer hard-to-predict people (3.4% of rows under-predicted by more than \$10,000, against 7.2% in cross-validation). All 13 models improved by similar amounts on the test set, so real performance is likely between the two estimates.
+
+**Main findings**
+- **Smoking dominates cost:** mean charge \$32,050 for smokers against \$8,434 for non-smokers.
+- **Smoking and BMI interact:** for smokers, a BMI of 30 or more nearly doubles the mean charge (\$21,363 → \$41,558); for non-smokers it barely changes (\$7,977 → \$8,843).
+- **Feature engineering mattered most:** four features built from this finding raised linear regression's CV R² from 0.722 to 0.849.
+- **After tuning, all ten models tie on RMSE** (\$4,598 to \$4,852, while each model's RMSE varies by about \$700 between folds). They differ more on MAE (\$2,209 to \$2,750).
+- **PCA, K-Means and GMM did not help:** they only look at the inputs, and the pattern that drives cost only appears when the target is considered.
 
 ---
 
 ## 📊 Dataset Specification & Hygiene
 
-### Source & Legitimacy
-* **Dataset Name:** Medical Cost Personal Dataset
-* **Primary Source:** [Kaggle - Medical Cost Personal Dataset](https://www.kaggle.com/datasets/mirichoi0218/insurance) (derived from Brett Lantz's *Machine Learning with R*, Packt Publishing).
-* **Alternative Survey Source Considered:** [AHRQ Medical Expenditure Panel Survey (MEPS)](https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp). *Note: MEPS encompasses broader institutional healthcare expenditures; the Kaggle dataset was selected for its standardized, clean focus on individual private insurance charges.*
-* **Record Count:** 1,338 records (1,337 after single duplicate resolution)
-* **Feature Count:** 6 predictor variables (3 numerical, 3 categorical) + 1 continuous target variable
-* **Missing Values:** 0 null values across all attributes
+### Source & Selection
+* **Dataset:** [Medical Cost Personal Datasets (Kaggle)](https://www.kaggle.com/datasets/mirichoi0218/insurance), originally from Brett Lantz's *Machine Learning with R* (Packt Publishing). Licence shown on Kaggle: "Database: Open Database, Contents: Database Contents".
+* **Records:** 1,338 (1,337 after removing one exact duplicate). **Features:** 6 inputs (3 numeric, 3 categorical) and 1 continuous target. **Missing values:** none.
+* **Alternative considered and rejected:** the AHRQ Medical Expenditure Panel Survey, [MEPS HC-243 (2022)](https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-243) and [MEPS HC-251 (2023)](https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-251). They were used only in notebook `01` to justify the choice, never for training:
+  * its target `TOTEXP22` is total healthcare expenditure by all payers, not insurance charges;
+  * 15.1% of people have zero expenditure and the skewness is 18.14;
+  * ten payer columns add up to the target, so there is a severe leakage risk;
+  * BMI is missing for 40.8% of adults, and the 2023 file has no BMI column at all.
 
 ### Attribute Dictionary
 
 | Attribute | Data Type | Measurement Type | Domain / Values | Description |
 |-----------|-----------|------------------|-----------------|-------------|
-| `age` | Integer | Continuous / Discrete | 18 – 64 years | Age of the primary insurance beneficiary |
-| `sex` | Object (String) | Categorical (Binary) | `female`, `male` | Insurance contractor gender |
-| `bmi` | Float | Continuous | 15.96 – 53.13 $kg/m^2$ | Body Mass Index ($\frac{\text{weight in } kg}{(\text{height in } m)^2}$) |
-| `children`| Integer | Discrete | 0 – 5 | Number of children/dependents covered by health insurance |
-| `smoker` | Object (String) | Categorical (Binary) | `yes`, `no` | Whether the beneficiary is an active tobacco smoker |
-| `region` | Object (String) | Categorical (Nominal)| `northeast`, `northwest`, `southeast`, `southwest` | Beneficiary's residential area within the United States |
+| `age` | Integer | Numeric | 18 – 64 years | Age of the primary beneficiary |
+| `sex` | String | Categorical (Binary) | `female`, `male` | Insurance contractor gender |
+| `bmi` | Float | Continuous | 15.96 – 53.13 | Body mass index (kg/m²) |
+| `children` | Integer | Numeric (count) | 0 – 5 | Number of children covered by health insurance |
+| `smoker` | String | Categorical (Binary) | `yes`, `no` | Smoking status |
+| `region` | String | Categorical (Nominal) | `northeast`, `northwest`, `southeast`, `southwest` | Beneficiary's residential area in the US |
 | **`charges`** *(Target)* | Float | Continuous | \$1,121.87 – \$63,770.43 | Individual medical costs billed by health insurance |
 
 ---
 
 ## 🔍 Exploratory Data Analysis (EDA) Highlights
 
-1. **Target Skewness:**
-   - The target distribution `charges` is strongly right-skewed (skewness $\approx 1.51$) with a median of ~\$9,382 and a long tail exceeding \$60,000.
-   - **Remediation:** Training linear/regularized models on log-transformed targets $\log(1 + y)$ or using tree-based ensembles resilient to target skewness.
+1. **Target skewness:** `charges` is right-skewed (skewness 1.52; mean \$13,270 against median \$9,382). The logarithm almost removes the skew (−0.09), so every model notebook also tests `log(charges)` as the target.
+2. **Smoking and BMI interaction:**
 
-2. **The Smoking & BMI Multiplicative Interaction:**
-   - **Non-smokers:** Medical charges remain low to moderate (\$2,000–\$10,000) with a mild linear slope as BMI increases.
-   - **Smokers with normal BMI ($< 30$):** Incur moderately elevated charges (\$12,000–\$25,000).
-   - **Smokers with Obesity ($BMI \ge 30$):** Experience an exponential surge in charges (\$32,000–\$48,000+).
-   - *This demonstrates a strong non-linear interaction effect ($BMI \times Smoker$) essential for feature engineering.*
+   | Smoker | BMI group | People | Mean charge |
+   |---|---|---|---|
+   | no | under 30 | 502 | \$7,977 |
+   | no | 30 or more | 562 | \$8,843 |
+   | yes | under 30 | 129 | \$21,363 |
+   | yes | 30 or more | 145 | \$41,558 |
 
-3. **Age Progression:**
-   - A steady positive linear baseline trend exists: medical baseline costs increase by ~\$250–\$300 for each additional year of age across all subgroups.
-
-4. **Regional and Gender Disparities:**
-   - Sex distributions show near-identical charge distributions.
-   - The Southeast region exhibits higher average charges and BMI values than other regions, driven partially by higher smoking and obesity rates in that cohort.
+   The correlation between BMI and charges is 0.81 among smokers and only 0.08 among non-smokers. For smokers the effect is a step at BMI 30, not a slope.
+3. **Age:** charges rise steadily with age in three bands (non-smokers, smokers, and mostly smokers in the middle). Spearman correlation 0.534 against Pearson 0.299 shows the relationship is steady but not a single straight line.
+4. **Weak features:** `sex`, `region` and `children` each have a correlation below 0.08 with charges. The higher mean charges for men and for the southeast are explained by more smokers (23.5% of men against 17.4% of women) and higher BMI (southeast mean 33.36).
+5. **Outliers kept:** 139 charges (10.4%) are flagged by the IQR rule, and 97.8% of them belong to smokers. They are a real high-cost group, not errors.
+6. **Unexplained cost:** 91 of the 1,064 non-smokers have charges above \$15,000 that the six inputs cannot explain. This sets a limit on the accuracy any model can reach.
 
 ---
 
 ## ⚙️ Data Preprocessing & Leakage Prevention Pipeline
 
-To strictly prevent **data leakage**, all preprocessing operations, encodings, and scalers are fitted **only on the training split** (via `sklearn.pipeline.Pipeline` and `ColumnTransformer`):
+* The duplicate row is removed, then the data is split **80/20 with stratified sampling on `smoker`** (`random_state=42`): 1,069 training rows and 268 test rows, both 20.5% smokers. The split is saved as `data/train.csv` and `data/test.csv`, so every model uses exactly the same rows.
+* There are no missing values, so no imputation is needed. Outliers are kept.
+* All preprocessing lives in `src/preprocessing.py` and sits inside a scikit-learn `Pipeline`. The scaler is therefore re-fitted on the training part of every cross-validation fold and never sees validation or test rows.
 
 ```
-                        Raw Input Data
-                              │
-                    Train-Test Split (80/20)
-                     (Random Seed Locked)
-                              │
-             ┌────────────────┴────────────────┐
-             ▼                                 ▼
-       Training Set                       Test Set
-      (Fitted only on train)            (Transform only)
-             │                                 │
-     ┌───────┴───────────────────────┐         │
-     ▼                               ▼         ▼
-Numerical Pipeline           Categorical Pipeline
-├── Median Imputer           ├── Most Frequent Imputer
-├── Feature Engineering      ├── OneHotEncoder (drop='first')
-│   ├── BMI × Smoker                 │
-│   ├── Obesity Flag (BMI >= 30)     │
-│   └── Age² Polynomial term         │
-└── RobustScaler / StandardScaler    │
-     └────────────────┬──────────────┘
-                      ▼
-               Combined Pipeline
-                      │
-           Estimator / Regressor
+                 Six raw input columns
+                          │
+      add_features (FunctionTransformer)   ← only in the "new features" version
+                          │
+                  ColumnTransformer
+       ┌──────────────────┼───────────────────────────┐
+       ▼                  ▼                           ▼
+ StandardScaler    OneHotEncoder(drop="first")    passthrough
+ age, bmi,         sex, smoker, region            bmi_30_or_more,
+ children,                                        smoker_bmi_30_or_more
+ age_squared,
+ smoker_bmi
+       └──────────────────┼───────────────────────────┘
+                          ▼
+                 Regression model
 ```
 
 ### Engineered Features
-1. `is_obese`: Binary indicator flag ($BMI \ge 30.0$).
-2. `bmi_smoker_interaction`: Explicit interaction product between continuous scaled `bmi` and binary `smoker_yes`.
-3. `obese_smoker`: Boolean combination ($is\_obese = 1 \land smoker\_yes = 1$), isolating the highest-risk group.
-4. `age_squared`: Quadratic term capturing accelerated medical risks with advancing age.
+
+| Feature | How it is made | Why |
+|---|---|---|
+| `age_squared` | age × age | Lets a linear model bend the age line |
+| `bmi_30_or_more` | 1 if BMI ≥ 30, else 0 | The BMI effect for smokers is a step at 30 |
+| `smoker_bmi` | BMI for smokers, 0 for non-smokers | Gives smokers their own BMI slope (correlation with charges 0.836) |
+| `smoker_bmi_30_or_more` | 1 only for smokers with BMI ≥ 30 | Marks the highest-cost group (correlation with charges 0.811) |
+
+With these features, linear regression's CV R² rose from 0.722 to 0.849 and its RMSE fell from \$6,297 to \$4,602.
 
 ---
 
 ## 🧪 Model Experimentation & Comparative Analysis
 
-In accordance with course guidelines, we evaluated a diverse spectrum of linear, regularized, Bayesian, tree-based, and ensemble regression models using **5-Fold Cross-Validation** on the training set, followed by evaluation on the isolated test set.
+**Validation:** 5-fold cross-validation on the training set (`KFold(n_splits=5, shuffle=True, random_state=42)`), with the same folds for every model, through `src/evaluation.py`. Settings are tuned with `GridSearchCV` on the same folds. **RMSE** is the main metric, because large under-estimates are the costly mistakes; MAE and R² are reported alongside. The test set was never used for model selection or tuning.
 
-### Supervised Regression Models
+Every model has its own notebook, which tests four versions (basic or new features × `charges` or `log(charges)`), tunes the settings, and inspects coefficients or feature importance and residuals.
 
-1. **Ordinary Least Squares (OLS) / Linear Regression:** Baseline benchmark. Captures linear additive trends but struggles with non-linear threshold jumps.
-2. **Polynomial Regression ($degree=2$):** Successfully captures quadratic curves and feature combinations; prone to overfitting without regularization.
-3. **Ridge Regression ($L_2$ Regularization):** Shrinks collinear coefficients, preventing extreme weights on correlated features.
-4. **Lasso Regression ($L_1$ Regularization):** Induces parameter sparsity by zeroing out non-informative coefficients, highlighting dominant predictors (`smoker`, `bmi`, `age`).
-5. **Bayesian Ridge Regression:** Estimates probabilistic distributions over parameters, yielding uncertainty quantification.
-6. **Decision Tree Regressor (CART):** Non-parametric partitioning capturing localized splits (e.g., $smoker = 1 \land bmi \ge 30$).
-7. **Bagging Regressor:** Reduces variance of deep decision trees via bootstrap aggregation.
-8. **Random Forest Regressor:** Forest of de-correlated trees; robust to outliers and non-linear interactions without requiring target log transforms.
-9. **Gradient Boosting Regressor (GBM / XGBoost / LightGBM):** Sequential additive stage-wise boosting; consistently achieves the lowest Mean Absolute Error.
+### Performance Comparison Matrix (5-fold cross-validation on the training set)
 
-### Unsupervised & Dimensionality Reduction Explorations
-- **Principal Component Analysis (PCA):** Analyzed eigenvalue spectrum and scree plots. While PCA helps inspect orthogonal variance, retaining all features via domain pipelines proved superior for regression accuracy and direct actuarial interpretability.
-- **K-Means & Gaussian Mixture Models (GMM):** Applied unsupervised customer segmentation on standardized `[age, bmi, charges, smoker]`. Identified 3 distinct risk clusters (Low-risk young non-smokers, Medium-risk older non-smokers, High-risk obese smokers), validating domain interaction assumptions.
+| Model | Notebook | Features | Target | Best settings | R² | RMSE (\$) | MAE (\$) |
+|:------|:--------:|:--------:|:------:|:--------------|:--:|:---------:|:--------:|
+| Lasso Regression | `07` | new | charges | alpha = 10 | 0.850 | 4,598 | 2,557 |
+| Ridge Regression | `06` | new | charges | alpha = 1 | 0.850 | 4,602 | 2,558 |
+| Bayesian Ridge Regression | `08` | new | charges | alpha_1 = 1, lambda_1 = 1e-6 | 0.849 | 4,602 | 2,558 |
+| Linear Regression (OLS) | `04` | new | charges | none to tune | 0.849 | 4,602 | 2,556 |
+| Ensemble: stacking (Lasso, Random Forest, XGBoost) | `16` | per member | per member | final model LinearRegression | 0.849 | 4,613 | 2,595 |
+| **Ensemble: average of Lasso and XGBoost (final)** | `17` | per member | per member | VotingRegressor | **0.849** | **4,613** | **2,312** |
+| Ensemble: average of Lasso, Random Forest and XGBoost | `16` | per member | per member | VotingRegressor | 0.848 | 4,635 | 2,267 |
+| XGBoost | `13` | new | log(charges) | 500 trees, learning_rate 0.01, max_depth 4, subsample 0.8 | 0.842 | 4,725 | 2,209 |
+| Bagging | `10` | basic | log(charges) | 200 trees, max_samples 0.5, max_depth 6 | 0.841 | 4,736 | 2,268 |
+| Random Forest | `11` | basic | log(charges) | 300 trees, max_depth 6, min_samples_leaf 5, max_features 1.0 | 0.840 | 4,744 | 2,264 |
+| Gradient Boosting | `12` | new | charges | 100 trees, learning_rate 0.1, max_depth 2 | 0.840 | 4,752 | 2,750 |
+| Polynomial Regression | `05` | new | charges | degree 2, interaction_only | 0.839 | 4,757 | 2,748 |
+| Decision Tree | `09` | new | log(charges) | max_depth 6, min_samples_leaf 10 | 0.834 | 4,852 | 2,465 |
 
-### Performance Comparison Matrix
+"new" means the pipeline with the four engineered features; "basic" means encoding and scaling only. All scores come from `results/*.json`, written by the notebooks.
 
-| Model Family | Model Name | 5-Fold CV $R^2$ | Test $R^2$ | Test MAE (\$) | Test RMSE (\$) | Primary Hyperparameters |
-|:-------------|:-----------|:----------------:|:------------:|:--------------:|:---------------:|:-------------------------|
-| **Linear** | Ordinary Least Squares (OLS) | 0.748 | 0.751 | \$4,182 | \$5,788 | Default |
-| **Regularized** | Ridge Regression ($L_2$) | 0.748 | 0.752 | \$4,188 | \$5,785 | $\alpha = 1.0$ |
-| **Regularized** | Lasso Regression ($L_1$) | 0.749 | 0.752 | \$4,180 | \$5,782 | $\alpha = 14.5$ |
-| **Bayesian** | Bayesian Ridge | 0.748 | 0.751 | \$4,185 | \$5,786 | $\alpha_1=1e-6, \lambda_1=1e-6$ |
-| **Polynomial** | Polynomial Ridge ($d=2$) | 0.835 | 0.842 | \$2,890 | \$4,620 | $\alpha = 10.0$ |
-| **Tree** | Decision Tree Regressor | 0.812 | 0.818 | \$2,950 | \$4,950 | `max_depth=5, min_samples_leaf=10` |
-| **Ensemble** | Bagging Regressor | 0.842 | 0.849 | \$2,680 | \$4,510 | `n_estimators=100` |
-| **Ensemble** | Random Forest Regressor | 0.858 | 0.865 | \$2,490 | \$4,320 | `n_estimators=300, max_depth=6` |
-| **Boosting** | **Gradient Boosting Regressor** | **0.869** | **0.874** | **\$2,380** | **\$4,150** | `n_estimators=150, lr=0.05, max_depth=3` |
+### What the experiments showed
+- **Linear models need the engineered features** and are badly hurt by the log target. **Tree models do not need them**, because their splits find the interaction by themselves.
+- **Ridge, Lasso and Bayesian Ridge match plain linear regression**, because it was not overfitting. Lasso set `smoker_yes`, `bmi` and `age` to exactly zero, because the engineered features already carry their information.
+- **An unlimited decision tree overfits badly** (training R² 0.998, CV about 0.64). Limiting its depth cut RMSE by 30%.
+- **Random Forest's best `max_features` was 1.0**, which makes it the same as bagging: with only 8 features, hiding some at each split hurts.
+- **XGBoost has the lowest MAE** (\$2,209), but its default settings overfit and tuning was essential.
+- **Log-target models are too low on average** (mean residual +\$619 to +\$811 in CV): exp of a predicted log charge is close to the median, which is below the mean for skewed data.
+- **The ensembles** do not beat the best single model on RMSE, because the members make the same mistakes (residual correlation 0.97 to 0.98). The average of Lasso and XGBoost is the most balanced: it ties Lasso on RMSE, has a lower MAE, and puts 87.1% of estimates within \$2,000.
 
-*Note: Exact numerical results may slightly vary based on specific cross-validation fold splits and random states.*
+### Dimensionality Reduction & Clustering (notebook `14`)
+Tested as helpers for linear regression on the basic features (baseline R² 0.722, RMSE \$6,297):
+- **PCA:** 6 of 8 components keep 94.5% of the variance but give R² only 0.109, because the smoker column (low variance) sits in component 7. Using all components only matches the baseline.
+- **K-Means:** no natural clusters (silhouette 0.16 to 0.22, no elbow). The clusters follow age and BMI, and every cluster has 18% to 23% smokers. Adding cluster distances gives RMSE \$6,298 to \$6,329: no gain.
+- **GMM:** adding cluster probabilities gives at best RMSE \$6,275, a \$22 change against a fold spread of about \$600.
+
+None of them helped, because the structure that drives cost is only visible when the target is considered. The EDA-driven features did this job instead.
 
 ---
 
@@ -165,7 +189,7 @@ The app is in `app.py`. It loads the saved final model (`models/final_model.jobl
 
 ### What the app shows
 - **Inputs (sidebar):** age, sex, BMI, number of children, smoker and region, limited to the ranges in the training data. A small helper works out BMI from height and weight.
-- **Estimate tab:** the estimated yearly charge, the Lasso and XGBoost parts that were averaged, and how accurate the model is.
+- **Estimate tab:** the estimated charge, the Lasso and XGBoost parts that were averaged, and how accurate the model is.
 - **What-if charts:** the same person as a smoker and a non-smoker, and how the estimate changes with BMI or age.
 - **Model comparison tab:** a table and charts of the cross-validation scores of every model we tried.
 - **Inside the model tab:** Lasso coefficients and XGBoost feature importance.
@@ -178,7 +202,7 @@ The app is in `app.py`. It loads the saved final model (`models/final_model.jobl
 ## 📂 Repository Structure
 
 ```
-├── data/                         # Not in the repository (git-ignored). See step 4 below
+├── data/                         # Not in the repository (git-ignored). See step 5 below
 │   ├── insurance.csv             # The Kaggle dataset, downloaded by you
 │   ├── train.csv                 # Created by notebook 02
 │   └── test.csv                  # Created by notebook 02
@@ -196,13 +220,15 @@ The app is in `app.py`. It loads the saved final model (`models/final_model.jobl
 │   ├── 16_ensemble.ipynb
 │   ├── 17_ensemble_lasso_xgboost.ipynb
 │   └── 18_final_test_evaluation.ipynb
+├── report/
+│   └── project_report.pdf        # The project report
 ├── results/                      # One small file of scores per model
 ├── src/
 │   ├── preprocessing.py          # Preprocessing and feature engineering pipeline
 │   └── evaluation.py             # Shared cross-validation and scoring code
 ├── app.py                        # Streamlit app
 ├── requirements.txt              # Python packages
-├── ML_Project-2_Statement.pdf    # Official project statement
+├── LICENSE
 └── README.md
 ```
 
@@ -211,13 +237,13 @@ The app is in `app.py`. It loads the saved final model (`models/final_model.jobl
 ## 🚀 Setup & Execution Guide
 
 ### Prerequisites
-- Python 3.9, 3.10, or 3.11 installed on your system.
+- Python 3.11. The results and the saved model were produced with Python 3.11.17, pandas 3.0.6, scikit-learn 1.9.1, xgboost 3.2.0 and Streamlit 1.67.0. Very different versions may fail to load the saved model.
 - Git installed.
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/medical-insurance-cost-estimation.git
-cd medical-insurance-cost-estimation
+git clone https://github.com/shubranshugupta/ml-project2.git
+cd ml-project2
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -256,16 +282,17 @@ The dataset is not stored in the repository. Download `insurance.csv` and put it
 - Kaggle URL: [https://www.kaggle.com/datasets/mirichoi0218/insurance](https://www.kaggle.com/datasets/mirichoi0218/insurance)
 - Check that `data/insurance.csv` has 1,338 rows and the columns `age,sex,bmi,children,smoker,region,charges`.
 
-Notebook `01_dataset_selection.ipynb` also reads two MEPS files, which are only needed to re-run that one notebook. See [`docs/dataset_selection.md`](docs/dataset_selection.md).
+Notebook `01_dataset_selection.ipynb` also reads two MEPS files (`data/meps/h243.dta` and `data/meps/h251.dta`), which are only needed to re-run that one notebook. See [`docs/dataset_selection.md`](docs/dataset_selection.md).
 
 ### 6. Run the Notebooks
-Open the `notebooks/` folder in VS Code or Jupyter and run them in order.
-- `02_eda.ipynb` must run first. It creates `data/train.csv` and `data/test.csv`.
-- `04` to `14`, `16` and `17` each test one model and save its scores to `results/`.
-- `15_model_comparison.ipynb` builds the comparison table from `results/`.
-- `18_final_test_evaluation.ipynb` scores the final model on the test set and saves it to `models/`.
+Open the `notebooks/` folder in VS Code or Jupyter and run them in this order:
+1. `02_eda.ipynb` first. It creates `data/train.csv` and `data/test.csv`.
+2. `03` to `14`. Each model notebook saves its scores to `results/`.
+3. `16` and `17` (the ensembles). Notebook `16` reads the saved results of `07`, `11` and `13`.
+4. `15_model_comparison.ipynb`, which builds the comparison table from `results/`.
+5. `18_final_test_evaluation.ipynb` last. It is the only notebook that uses the test set, and it saves the final model to `models/`.
 
-Each notebook has a matching explanation in `docs/`.
+Every random step uses `random_state=42`, so the same data and package versions give the same numbers. Each notebook has a matching explanation in `docs/`.
 
 ---
 
@@ -273,24 +300,28 @@ Each notebook has a matching explanation in `docs/`.
 
 | Rubric Component | Max Marks | Where Documented & Addressed in This Repository |
 |------------------|:---------:|-------------------------------------------------|
-| **Dataset Selection, Understanding & EDA** | **2M** | `notebooks/01_eda_and_data_understanding.ipynb`, Section 3 & 4 of report, distribution skewness analysis, correlation matrices. |
-| **Data Preprocessing & Feature Engineering** | **2M** | `src/preprocessing.py`, `notebooks/02_preprocessing_...`, leakage prevention using training-only pipelines, interaction terms ($BMI \times Smoker$). |
-| **Variety of Models & Experimental Analysis** | **3M** | `notebooks/03_model_experimentation_...`, comprehensive comparison across 9 models (OLS, Ridge, Lasso, Bayesian, Trees, Ensembles, PCA, K-Means). |
-| **Streamlit Application & Demonstration** | **3M** | `app.py`, interactive parameter controls, multi-model comparison, residual plots, what-if sensitivity analysis, disclaimer banner. |
-| **Final Report & Viva** | **5M** | `final_report.pdf`, presentation deck, clear articulation of trade-offs, model limitations, and team member viva readiness. |
+| **Dataset Selection, Understanding & EDA** | **2M** | `notebooks/01_dataset_selection.ipynb` (Kaggle against MEPS), `notebooks/02_eda.ipynb` (distributions, skewness, outliers, correlations, smoker × BMI interaction) |
+| **Data Preprocessing & Feature Engineering** | **2M** | `notebooks/03_preprocessing.ipynb`, `src/preprocessing.py`: training-only pipelines, leakage checks, four engineered interaction features |
+| **Variety of Models & Experimental Analysis** | **3M** | `notebooks/04`–`13` (ten regression models), `14` (PCA, K-Means, GMM), `16`–`17` (ensembles), `15` (consolidated comparison), `18` (final test evaluation) |
+| **Streamlit Application & Demonstration** | **3M** | `app.py`: inputs, estimate, what-if analysis, model comparison, coefficients and importance, residual plots, disclaimer |
+| **Final Report & Viva** | **5M** | `report/project_report.pdf`, plus one explanation per notebook in `docs/` |
 | **Total** | **15M** | |
 
 ---
 
 ## ⚖️ Limitations & Ethical Considerations
 
-1. **Synthetic Nature of Dataset Attributes:** While representative of realistic actuarial relationships, the dataset originates from educational reference distributions and should not be used for commercial pricing.
-2. **Socio-Economic & Geographical Granularity:** The dataset groups individuals into broad US quadrants (`northeast`, `southeast`, etc.) without capturing local hospital pricing disparities, state-level regulations, or socio-economic variables.
-3. **Ethical Implications of Risk Scoring:** While smoking and BMI are strong statistical correlates of healthcare expenditure, predictive algorithms in real-world insurance must be carefully governed to prevent discriminatory barriers to essential healthcare access.
+1. **Small dataset:** 1,338 people. Cross-validated RMSE varies by about \$700 between folds, so small differences between models are not meaningful.
+2. **Unexplained high charges:** every model under-predicts about 7% of training rows by more than \$10,000. With only six inputs (no medical history, income or plan type), these costs cannot be predicted.
+3. **Data origin:** the dataset comes from a textbook and covers US adults aged 18 to 64. It does not state the period the charges cover or the year they were collected, so the amounts do not reflect current prices or other countries.
+4. **Optimistic test estimate:** the test sample happens to contain fewer hard cases, so its scores flatter the model; real performance is likely between the cross-validation and test figures.
+5. **Sensitive attributes:** the model uses sex and region, which many places restrict or forbid in insurance pricing. Any real use would need a fairness review.
+6. **Association, not causation:** the app's what-if results show how the model's estimate changes, not how a person's real costs would change if they stopped smoking or lost weight.
 
 ---
 
 ## 📄 License & Acknowledgments
-- Dataset originally published by Brett Lantz (*Machine Learning with R*, Packt Publishing).
+- Dataset: [Medical Cost Personal Datasets](https://www.kaggle.com/datasets/mirichoi0218/insurance) on Kaggle (licence shown on Kaggle: "Database: Open Database, Contents: Database Contents"), originally from Brett Lantz, *Machine Learning with R* (Packt Publishing).
+- MEPS data used for the dataset comparison: Agency for Healthcare Research and Quality (AHRQ), Medical Expenditure Panel Survey.
 - Built for the Machine Learning Course Project–II (AIT511), IIIT Bangalore.
-- Licensed under the [MIT License](LICENSE).
+- Code licensed under the [MIT License](LICENSE).
