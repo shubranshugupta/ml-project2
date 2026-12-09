@@ -1,0 +1,20 @@
+{
+  "model": "XGBoost",
+  "kind": "model",
+  "features": "with new features",
+  "target": "log(charges)",
+  "settings": {
+    "regressor__model__learning_rate": 0.01,
+    "regressor__model__max_depth": 4,
+    "regressor__model__n_estimators": 500,
+    "regressor__model__subsample": 0.8
+  },
+  "r2_mean": 0.8417302538442634,
+  "r2_std": 0.04088846364052998,
+  "rmse_mean": 4724.622955949443,
+  "rmse_std": 756.5279628680195,
+  "mae_mean": 2208.8826091274677,
+  "mae_std": 332.1975345587576,
+  "train_r2_mean": 0.8765027334166845,
+  "train_rmse_mean": 4257.224968025215
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Ensemble: average of Lasso and XGBoost",
+  "kind": "ensemble",
+  "features": "each member uses its own",
+  "target": "each member uses its own",
+  "settings": {
+    "members": "Lasso + XGBoost",
+    "technique": "VotingRegressor"
+  },
+  "r2_mean": 0.8489641486205655,
+  "r2_std": 0.039024908440051104,
+  "rmse_mean": 4613.363528208221,
+  "rmse_std": 721.2574004757485,
+  "mae_mean": 2312.274206213374,
+  "mae_std": 282.3485658774003,
+  "train_r2_mean": 0.86962863970864,
+  "train_rmse_mean": 4374.266667525915
+}

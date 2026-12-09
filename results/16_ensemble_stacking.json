@@ -1,0 +1,19 @@
+{
+  "model": "Ensemble: stacking",
+  "kind": "ensemble",
+  "features": "each member uses its own",
+  "target": "each member uses its own",
+  "settings": {
+    "members": "Lasso + Random Forest + XGBoost",
+    "technique": "StackingRegressor",
+    "final model": "LinearRegression"
+  },
+  "r2_mean": 0.8488630755814992,
+  "r2_std": 0.03902404442057626,
+  "rmse_mean": 4612.841717291168,
+  "rmse_std": 691.3424260698911,
+  "mae_mean": 2595.3438108144514,
+  "mae_std": 254.20676584787532,
+  "train_r2_mean": 0.8617772854471404,
+  "train_rmse_mean": 4504.31992655893
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Ensemble: simple averaging",
+  "kind": "ensemble",
+  "features": "each member uses its own",
+  "target": "each member uses its own",
+  "settings": {
+    "members": "Lasso + Random Forest + XGBoost",
+    "technique": "VotingRegressor"
+  },
+  "r2_mean": 0.8475232845562095,
+  "r2_std": 0.03970930645366953,
+  "rmse_mean": 4634.63413430825,
+  "rmse_std": 725.9817563180213,
+  "mae_mean": 2266.824973521415,
+  "mae_std": 287.18651763321924,
+  "train_r2_mean": 0.8716623785542081,
+  "train_rmse_mean": 4339.912985955152
+}

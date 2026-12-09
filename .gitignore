@@ -47,6 +47,11 @@ artifacts/
 *.html
 *.pdf
 
+report/
+# Exception: the project report is part of the submission
+!report/project_report.html
+!report/project_report.pdf
+
 # ML tracking and logging tools (MLflow, TensorBoard, Wandb)
 mlruns/
 lightning_logs/
@@ -128,3 +133,4 @@ Thumbs.db
 *.swp
 
 C*.md
+Medical*.md
