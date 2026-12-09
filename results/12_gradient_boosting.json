@@ -1,0 +1,19 @@
+{
+  "model": "Gradient Boosting",
+  "kind": "model",
+  "features": "with new features",
+  "target": "charges",
+  "settings": {
+    "model__learning_rate": 0.1,
+    "model__max_depth": 2,
+    "model__n_estimators": 100
+  },
+  "r2_mean": 0.840436565761254,
+  "r2_std": 0.035530902489130746,
+  "rmse_mean": 4751.665993709261,
+  "rmse_std": 637.3910774366228,
+  "mae_mean": 2749.897196303825,
+  "mae_std": 230.42800613379273,
+  "train_r2_mean": 0.8749635519869219,
+  "train_rmse_mean": 4283.256147705522
+}
