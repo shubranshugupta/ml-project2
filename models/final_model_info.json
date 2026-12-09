@@ -1,0 +1,51 @@
+{
+  "model_name": "Average of Lasso and XGBoost",
+  "technique": "VotingRegressor (simple average of the two predictions)",
+  "members": {
+    "lasso": {
+      "features": "with new features",
+      "target": "charges",
+      "settings": {
+        "alpha": 10
+      }
+    },
+    "xgboost": {
+      "features": "with new features",
+      "target": "log(charges), predictions turned back into dollars",
+      "settings": {
+        "n_estimators": 500,
+        "learning_rate": 0.01,
+        "max_depth": 4,
+        "subsample": 0.8
+      }
+    }
+  },
+  "input_columns": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region"
+  ],
+  "training_rows": 1069,
+  "test_rows": 268,
+  "cross_validation_scores": {
+    "r2": 0.8489641486205655,
+    "rmse": 4613.363528208221,
+    "mae": 2312.274206213374
+  },
+  "test_scores": {
+    "r2": 0.9266354752453746,
+    "rmse": 3252.0611273982972,
+    "mae": 1693.7472389704149,
+    "mean_residual": -241.83450826276243,
+    "share_within_2000": 0.914179104477612
+  },
+  "library_versions": {
+    "python": "3.11.17",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "pandas": "3.0.6"
+  }
+}
