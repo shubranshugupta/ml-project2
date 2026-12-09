@@ -1,0 +1,18 @@
+{
+  "model": "Polynomial Regression",
+  "kind": "model",
+  "features": "with new features",
+  "target": "charges",
+  "settings": {
+    "poly__degree": 2,
+    "poly__interaction_only": true
+  },
+  "r2_mean": 0.8392263471948693,
+  "r2_std": 0.042539302859512594,
+  "rmse_mean": 4757.389574190941,
+  "rmse_std": 743.0669728887809,
+  "mae_mean": 2748.408787479889,
+  "mae_std": 306.1216996141738,
+  "train_r2_mean": 0.8663773252743642,
+  "train_rmse_mean": 4428.364084974466
+}

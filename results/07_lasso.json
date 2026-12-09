@@ -1,0 +1,17 @@
+{
+  "model": "Lasso Regression",
+  "kind": "model",
+  "features": "with new features",
+  "target": "charges",
+  "settings": {
+    "model__alpha": 10
+  },
+  "r2_mean": 0.8498134703137143,
+  "r2_std": 0.0382867340776579,
+  "rmse_mean": 4598.306583257228,
+  "rmse_std": 675.7503586039293,
+  "mae_mean": 2557.116327069243,
+  "mae_std": 232.91397574489457,
+  "train_r2_mean": 0.8569593834743474,
+  "train_rmse_mean": 4581.98353529853
+}
