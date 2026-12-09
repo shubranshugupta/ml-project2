@@ -1,0 +1,19 @@
+{
+  "model": "Random Forest",
+  "kind": "model",
+  "features": "basic",
+  "target": "log(charges)",
+  "settings": {
+    "regressor__model__max_depth": 6,
+    "regressor__model__max_features": 1.0,
+    "regressor__model__min_samples_leaf": 5
+  },
+  "r2_mean": 0.8402735856634932,
+  "r2_std": 0.041113019352857764,
+  "rmse_mean": 4743.883123901287,
+  "rmse_std": 716.7672429414582,
+  "mae_mean": 2264.2797270212573,
+  "mae_std": 316.0805904011033,
+  "train_r2_mean": 0.8727142204017774,
+  "train_rmse_mean": 4321.890499608375
+}

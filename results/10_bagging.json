@@ -1,0 +1,19 @@
+{
+  "model": "Bagging",
+  "kind": "model",
+  "features": "basic",
+  "target": "log(charges)",
+  "settings": {
+    "regressor__model__estimator__max_depth": 6,
+    "regressor__model__max_samples": 0.5,
+    "regressor__model__n_estimators": 200
+  },
+  "r2_mean": 0.8409459733557633,
+  "r2_std": 0.03980366800644034,
+  "rmse_mean": 4736.3238035995955,
+  "rmse_std": 711.0463541954763,
+  "mae_mean": 2267.758363909211,
+  "mae_std": 285.67175557990043,
+  "train_r2_mean": 0.8799052815130655,
+  "train_rmse_mean": 4197.82274234892
+}

@@ -1,0 +1,18 @@
+{
+  "model": "Decision Tree",
+  "kind": "model",
+  "features": "with new features",
+  "target": "log(charges)",
+  "settings": {
+    "regressor__model__max_depth": 6,
+    "regressor__model__min_samples_leaf": 10
+  },
+  "r2_mean": 0.8337010074174772,
+  "r2_std": 0.03847918073873933,
+  "rmse_mean": 4851.58959093777,
+  "rmse_std": 700.667630822976,
+  "mae_mean": 2465.288015234285,
+  "mae_std": 326.842290458978,
+  "train_r2_mean": 0.8665704759199884,
+  "train_rmse_mean": 4424.489667538368
+}

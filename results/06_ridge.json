@@ -1,0 +1,17 @@
+{
+  "model": "Ridge Regression",
+  "kind": "model",
+  "features": "with new features",
+  "target": "charges",
+  "settings": {
+    "model__alpha": 1
+  },
+  "r2_mean": 0.8495075341754564,
+  "r2_std": 0.038636811341986724,
+  "rmse_mean": 4602.152848783696,
+  "rmse_std": 678.9824697763959,
+  "mae_mean": 2557.9201459292635,
+  "mae_std": 238.49515393869672,
+  "train_r2_mean": 0.8570485789799275,
+  "train_rmse_mean": 4580.545916539778
+}
