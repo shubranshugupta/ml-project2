@@ -1,0 +1,15 @@
+{
+  "model": "K-Means distances + Linear Regression",
+  "kind": "supporting",
+  "features": "basic",
+  "target": "charges",
+  "settings": {
+    "n_clusters": 2
+  },
+  "r2_mean": 0.722332233517248,
+  "r2_std": 0.03633983271480503,
+  "rmse_mean": 6297.975214038996,
+  "rmse_std": 628.5338475456642,
+  "mae_mean": 4412.245682303211,
+  "mae_std": 350.99408373574187
+}

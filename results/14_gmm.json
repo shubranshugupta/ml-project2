@@ -1,0 +1,15 @@
+{
+  "model": "GMM probabilities + Linear Regression",
+  "kind": "supporting",
+  "features": "basic",
+  "target": "charges",
+  "settings": {
+    "n_components": 6
+  },
+  "r2_mean": 0.7244825289080281,
+  "r2_std": 0.03410447391446484,
+  "rmse_mean": 6274.920404678084,
+  "rmse_std": 613.4568492588579,
+  "mae_mean": 4389.536618544317,
+  "mae_std": 356.86765379406154
+}
