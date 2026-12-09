@@ -22,7 +22,7 @@ PCA and clustering (notebook 14) have their own doc: [`pca_and_clustering.md`](p
 
 Each notebook is one experiment: one model, tested in exactly the same way as the others. The comparison notebook then reads all the saved results and puts them in one table.
 
-- Only the **training set** is used. The test set has not been opened.
+- Only the **training set** is used. The test set is not used in any of these notebooks; it is used once, in notebook 18.
 - Scores come from **5-fold cross-validation** with the same folds for every model (see [`evaluation.md`](evaluation.md)).
 - All scores are in dollars of `charges`.
 
@@ -56,7 +56,7 @@ The spread of RMSE between folds is about 700 dollars for every model.
 5. **Linear models need the hand-made features. Tree models do not.** The new features cut linear regression's RMSE from 6,297 to 4,602. Bagging and Random Forest did best on the basic features.
 6. **No model is overfitting after tuning.** The gap between train R² and validation R² is 0.04 or less everywhere.
 
-### Recommended final model: Lasso Regression
+### Recommendation before the ensembles were tested: Lasso Regression
 
 - It has the lowest RMSE, our main metric.
 - Its predictions are right on average (mean residual about 4 dollars).
@@ -84,7 +84,7 @@ The three models' errors have a correlation of 0.97 to 0.98, so there is little 
 
 The team chose the average of Lasso and XGBoost as the final model. It was then scored once on the test set and saved (notebook 18). See [`final_model.md`](final_model.md).
 
-Everything else in this doc describes the cross-validation experiments, which were all done before the test set was opened. The "Recommended final model: Lasso Regression" section above is the recommendation made at that stage, before the ensembles were tested.
+Everything else in this doc describes the cross-validation experiments, which were all done before the test set was opened. The "Recommendation before the ensembles were tested" section above records that earlier stage; the final model is the average of Lasso and XGBoost.
 
 ## What each experiment found
 

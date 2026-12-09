@@ -84,7 +84,7 @@ It is the most balanced model. No single score is the best, and none is the wors
 - **Simple averaging is a fair choice** if the team values "close for most people" over the lowest RMSE and full explainability.
 - **Stacking is not worth keeping.**
 
-The final choice is the team's. The test set has not been used.
+The team chose the average of Lasso and XGBoost (notebook 17) as the final model. It was then scored once on the test set and saved; see [`final_model.md`](final_model.md).
 
 ## Why it is done this way
 

@@ -1,4 +1,4 @@
-# 🏥 Personal Medical Insurance Cost Estimation
+﻿# 🏥 Personal Medical Insurance Cost Estimation
 ### Machine Learning Course Project–II (AIT511)
 **International Institute of Information Technology, Bangalore (IIIT-B)**  
 **Academic Term:** 2026 | **Total Marks:** 15 | **Submission Deadline:** 10th December 2026
@@ -32,7 +32,7 @@ Build a regression model that estimates **medical insurance charges** (`charges`
 2. Compare **linear, regularised and non-linear** regression approaches under one consistent validation strategy.
 3. Deliver a working **Streamlit** application that states its estimates are educational predictions, not insurance quotations.
 
-The full project report is in [`report/project_report.pdf`](report/project_report.pdf).
+The full project report is in [`report/idk_ml_4.8.pdf`](report/idk_ml_4.8.pdf).
 
 ---
 
@@ -221,7 +221,7 @@ The app is in `app.py`. It loads the saved final model (`models/final_model.jobl
 │   ├── 17_ensemble_lasso_xgboost.ipynb
 │   └── 18_final_test_evaluation.ipynb
 ├── report/
-│   └── project_report.pdf        # The project report
+│   └── idk_ml_4.8.pdf            # The project report
 ├── results/                      # One small file of scores per model
 ├── src/
 │   ├── preprocessing.py          # Preprocessing and feature engineering pipeline
@@ -304,7 +304,7 @@ Every random step uses `random_state=42`, so the same data and package versions 
 | **Data Preprocessing & Feature Engineering** | **2M** | `notebooks/03_preprocessing.ipynb`, `src/preprocessing.py`: training-only pipelines, leakage checks, four engineered interaction features |
 | **Variety of Models & Experimental Analysis** | **3M** | `notebooks/04`–`13` (ten regression models), `14` (PCA, K-Means, GMM), `16`–`17` (ensembles), `15` (consolidated comparison), `18` (final test evaluation) |
 | **Streamlit Application & Demonstration** | **3M** | `app.py`: inputs, estimate, what-if analysis, model comparison, coefficients and importance, residual plots, disclaimer |
-| **Final Report & Viva** | **5M** | `report/project_report.pdf`, plus one explanation per notebook in `docs/` |
+| **Final Report & Viva** | **5M** | `report/idk_ml_4.8.pdf`, plus one explanation per notebook in `docs/` |
 | **Total** | **15M** | |
 
 ---

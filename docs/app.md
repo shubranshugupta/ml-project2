@@ -4,7 +4,7 @@ Code: [`app.py`](../app.py)
 
 ## What it does
 
-The app lets a person enter six facts about themselves and see an estimate of their yearly medical insurance charges. It also shows how the model was chosen, what it learned and how well it works.
+The app lets a person enter six facts about themselves and see an estimate of their medical insurance charges. (The dataset does not state the period the charges cover, so the app does not call them yearly.) It also shows how the model was chosen, what it learned and how well it works.
 
 The app **loads** the saved final model. It does not train anything.
 

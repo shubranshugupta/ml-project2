@@ -167,7 +167,7 @@ with tab_estimate:
     lasso_part = model.named_estimators_["lasso"].predict(person)[0]
     xgboost_part = model.named_estimators_["xgboost"].predict(person)[0]
 
-    st.subheader("Estimated yearly medical charges")
+    st.subheader("Estimated medical charges")
 
     left, middle, right = st.columns(3)
     left.metric("Estimate", dollars(prediction))
@@ -526,7 +526,7 @@ with tab_about:
     st.markdown("#### The problem")
     st.write(
         "Medical insurance charges differ a lot from person to person. "
-        "This project builds a model that estimates a person's yearly charges from six facts about them: "
+        "This project builds a model that estimates a person's medical charges from six facts about them: "
         "age, sex, BMI, number of children, smoking status and region. "
         "It is problem 4.8 of the AIT511 Machine Learning course project."
     )

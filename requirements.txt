@@ -1,21 +1,23 @@
+# Versions used to produce the results and the saved model (Python 3.11).
+# The packages that the saved model depends on are pinned exactly,
+# because a different version may fail to load models/final_model.joblib.
+
 # Core Numerical and Data Handling
-numpy>=1.23.0
-pandas>=2.0.0
+numpy==2.4.6
+pandas==3.0.6
 scipy>=1.10.0
 
 # Machine Learning & Modeling
-scikit-learn>=1.3.0
-xgboost>=1.7.0
-lightgbm>=4.0.0
-joblib>=1.3.0
+scikit-learn==1.9.1
+xgboost==3.2.0
+joblib==1.6.0
 
 # Visualization
 matplotlib>=3.7.0
 seaborn>=0.12.0
-plotly>=5.15.0
 
 # Interactive Application
-streamlit>=1.28.0
+streamlit==1.67.0
 
 # Development & Notebooks
 jupyter>=1.0.0
