@@ -1,0 +1,17 @@
+{
+  "model": "PCA (7 of 8 components) + Linear Regression",
+  "kind": "supporting",
+  "features": "basic",
+  "target": "charges",
+  "settings": {
+    "n_components": 7
+  },
+  "r2_mean": 0.7213004216957394,
+  "r2_std": 0.03562438719351779,
+  "rmse_mean": 6310.2204956380565,
+  "rmse_std": 622.6270385561847,
+  "mae_mean": 4412.021349448107,
+  "mae_std": 336.676281316458,
+  "train_r2_mean": 0.731976529741981,
+  "train_rmse_mean": 6273.934754009171
+}

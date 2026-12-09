@@ -1,0 +1,15 @@
+{
+  "model": "Linear Regression",
+  "kind": "model",
+  "features": "with new features",
+  "target": "charges",
+  "settings": {},
+  "r2_mean": 0.8494751840198738,
+  "r2_std": 0.038668722117821436,
+  "rmse_mean": 4602.446203379217,
+  "rmse_std": 678.263810755433,
+  "mae_mean": 2556.164132440181,
+  "mae_std": 241.77101784566634,
+  "train_r2_mean": 0.8571182541373883,
+  "train_rmse_mean": 4579.431539070643
+}
