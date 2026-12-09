@@ -49,7 +49,7 @@ artifacts/
 
 report/*
 # Exception: the project report is part of the submission
-!report/project_report.pdf
+!report/idk_ml_4.8.pdf
 
 # ML tracking and logging tools (MLflow, TensorBoard, Wandb)
 mlruns/
